@@ -43,7 +43,7 @@ train_dataset = TextDataset(X_train, y_train, vocab)
 train_loader = DataLoader(train_dataset, batch_size=cfg.batch_size, shuffle=True)
 
 
-model = get_model("simple_nn",vocab_size=len(vocab) + 1)
+model = get_model("simple_nn",vocab_size=len(vocab) + 1, embed_dim=cfg.embed_dim)
 criterion = torch.nn.BCEWithLogitsLoss()
 optimizer = torch.optim.Adam(model.parameters(), lr=cfg.lr)
 

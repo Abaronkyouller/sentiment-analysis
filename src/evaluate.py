@@ -1,15 +1,14 @@
 import os
 from sklearn.datasets import load_files
 import torch
+from backbone.helper import get_model
 from configs.model1 import config as cfg
 
 import torch
 from torch.utils.data import DataLoader
 
-from backbone.simple_NN import SimpleClassifier
 from src.dataloader import TextDataset
 from preprocessing.process_text import preprocess_text
-from utils.embedding import build_vocab
 
 
 save_path = os.path.join(cfg.model_path, "best_model.pt")
@@ -26,7 +25,7 @@ eval_dataset = TextDataset(X_eval, y_eval, vocab)
 eval_loader = DataLoader(eval_dataset, batch_size=cfg.batch_size)
 
 
-model = SimpleClassifier(vocab_size=len(vocab) + 1)
+model =  get_model("simple_nn",vocab_size=len(vocab) + 1, embed_dim=cfg.embed_dim)
 model.load_state_dict(torch.load(save_path))
 model.eval()
 
